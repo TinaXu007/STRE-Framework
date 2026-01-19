@@ -1,0 +1,37 @@
+{
+  "method": "REGenOV",
+  "timing": {
+    "total_snps_validated": 15120,
+    "avg_snp_time_sec": 1.0211482217860601,
+    "total_snp_time_sec": 15439.761113405228,
+    "min_snp_time_sec": 0.004011392593383789,
+    "max_snp_time_sec": 13.058339357376099,
+    "per_dataset_times": {
+      "lactose_reporting_chi2": 570.0049049854279,
+      "lactose_deviation_chi2": 567.8021328449249,
+      "hair_reporting_chi2": 530.2442495822906,
+      "hair_deviation_chi2": 529.6885280609131,
+      "eye_reporting_chi2": 5159.909496307373,
+      "eye_deviation_chi2": 5166.369955062866,
+      "lactose_reporting_odds": 5.0750603675842285,
+      "lactose_deviation_odds": 5.048001766204834,
+      "hair_reporting_odds": 5.16881799697876,
+      "hair_deviation_odds": 5.132592439651489,
+      "eye_reporting_odds": 77.80715370178223,
+      "eye_deviation_odds": 77.57666659355164
+    },
+    "per_method_times": {
+      "REGenOV_total": 15466.771410703659
+    }
+  },
+  "metrics": {
+    "detection_accuracy": 0.9065740740740741,
+    "true_positives": 9791,
+    "false_negatives": 1009,
+    "true_negatives": 0,
+    "false_positives": 0,
+    "avg_delta_maf": 0.0001441733948955993,
+    "max_delta_maf": 0.05833333333333335,
+    "delta_maf_std": 0.002444885563559244
+  }
+}

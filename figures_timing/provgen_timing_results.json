@@ -1,0 +1,28 @@
+{
+  "method": "PROVGEN",
+  "timing": {
+    "total_snps_validated": 6480,
+    "avg_snp_time_sec": 0.09121877863819217,
+    "total_snp_time_sec": 591.0976855754852,
+    "per_dataset_times": {
+      "lactose_reporting": 23.209901809692383,
+      "lactose_deviation": 65.98514175415039,
+      "hair_reporting": 66.64693331718445,
+      "hair_deviation": 66.41369915008545,
+      "eye_reporting": 125.88630676269531,
+      "eye_deviation": 125.77934861183167
+    },
+    "per_method_times": {
+      "PROVGEN_total": 605.4845252037048
+    }
+  },
+  "decision_flow": {
+    "total_snps": 5400,
+    "trusted_by_provgen": 5211,
+    "needs_regenov": 189,
+    "trusted_by_regenov": 0,
+    "flagged": 189,
+    "provgen_pass_rate": 0.965,
+    "final_flagged_rate": 0.035
+  }
+}
