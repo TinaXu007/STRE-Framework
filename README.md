@@ -48,7 +48,7 @@ pip install -r requirements.txt
 
 ## Repository Structure
 
-```text
+```
 .
 ├── generate_data.py              # Generate perturbed datasets (LDP & STRE)
 ├── run_experiments.py            # Run utility, GWAS, and MIA experiments
