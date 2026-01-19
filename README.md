@@ -1,24 +1,50 @@
-# STRE: Privacy-Preserving Genomic Data Sharing
+# STRE: Share–Triage–Reverse-Engineer for Privacy-Preserving GWAS Result Verification
 
-This repository contains the implementation and experimental evaluation of STRE, a privacy-preserving genomic data sharing mechanism based on XOR perturbation with optimal transport.
+This repository provides the reference implementation and experimental evaluation of **STRE**, a framework for **privacy-preserving GWAS result verification** that combines (i) a differentially private sharing mechanism based on **XOR perturbation with Optimal Transport calibration** and (ii) downstream verification logic for assessing the trustworthiness of reported GWAS outcomes.
 
-## Overview
+## What STRE Enables
 
-STRE addresses the challenge of sharing genomic data while protecting individual privacy. It compares the proposed XOR-mechanism approach against Local Differential Privacy (LDP) across three key metrics:
+STRE is designed for settings where researchers want to **enable independent verification** of GWAS findings while **reducing privacy risk** for participants. Concretely, STRE supports evaluating whether published associations are consistent with a privacy-preserving release, without requiring disclosure of raw individual-level genotypes.
 
-1. **Data Utility** - How accurately the perturbed data preserves allele frequencies
-2. **GWAS Reproducibility** - Ability to reproduce genome-wide association study results
-3. **Privacy Protection** - Resistance against membership inference attacks (MIA)
+## Evaluation Summary
 
-## Key Findings
+We benchmark STRE against a **Local Differential Privacy (LDP)** baseline and report results across three evaluation dimensions:
+
+1. **Data Utility**  
+   How well the perturbed release preserves allele-frequency statistics and downstream signal.
+
+2. **GWAS Reproducibility**  
+   The ability to reproduce GWAS outcomes (e.g., significant SNPs) from the privacy-preserving release.
+
+3. **Privacy Protection**  
+   Resistance to **membership inference attacks (MIA)** under comparable privacy budgets.
+
+### Example Results (Illustrative)
 
 | Metric | LDP | STRE (Ours) |
-|--------|-----|----------------|
-| Utility (low epsilon) | ~0.47 error | ~0.21 error |
-| GWAS Retention (epsilon=0.1) | 8% | 42% |
-| MIA Resistance (epsilon=0.1) | 81% attack success | 4% attack success |
+|---|---:|---:|
+| Utility error (low ε) | ~0.47 | ~0.21 |
+| SNP retention (ε = 0.1) | 8% | 42% |
+| MIA attack success (ε = 0.1) | 81% | 4% |
 
-PROVGEN achieves significantly better privacy-utility tradeoff at practical privacy levels (epsilon <= 1).
+Overall, STRE demonstrates a stronger privacy–utility tradeoff at practical privacy levels (e.g., **ε ≤ 1**) compared to the LDP baseline.
+
+## Repository Structure
+
+- `src/` — Core implementation of the STRE mechanism and supporting utilities  
+- `experiments/` — Scripts for running utility, GWAS reproducibility, and MIA evaluations  
+- `results/` — Generated outputs (figures/tables) (may be gitignored depending on size)  
+- `data/` — Optional datasets or download instructions (recommended to keep raw data out of Git)
+
+## Getting Started
+
+### Requirements
+- Python 3.9+ (recommended)
+- A standard scientific Python stack (NumPy, SciPy, pandas, scikit-learn, etc.)
+
+Install dependencies:
+```bash
+pip install -r requirements.txt
 
 ## Repository Structure
 
