@@ -1,10 +1,10 @@
-# PROVGEN: Privacy-Preserving Genomic Data Sharing
+# STRE: Privacy-Preserving Genomic Data Sharing
 
-This repository contains the implementation and experimental evaluation of PROVGEN, a privacy-preserving genomic data sharing mechanism based on XOR perturbation with optimal transport.
+This repository contains the implementation and experimental evaluation of STRE, a privacy-preserving genomic data sharing mechanism based on XOR perturbation with optimal transport.
 
 ## Overview
 
-PROVGEN addresses the challenge of sharing genomic data while protecting individual privacy. It compares the proposed XOR-mechanism approach against Local Differential Privacy (LDP) across three key metrics:
+STRE addresses the challenge of sharing genomic data while protecting individual privacy. It compares the proposed XOR-mechanism approach against Local Differential Privacy (LDP) across three key metrics:
 
 1. **Data Utility** - How accurately the perturbed data preserves allele frequencies
 2. **GWAS Reproducibility** - Ability to reproduce genome-wide association study results
@@ -24,7 +24,7 @@ PROVGEN achieves significantly better privacy-utility tradeoff at practical priv
 
 ```
 .
-├── generate_data.py              # Generate perturbed datasets (LDP & PROVGEN)
+├── generate_data.py              # Generate perturbed datasets (LDP & STRE)
 ├── run_experiments.py            # Run utility, GWAS, and MIA experiments
 ├── analyze_results.py            # Analyze results and generate figures
 ├── setup.py                      # Package setup
@@ -40,7 +40,7 @@ PROVGEN achieves significantly better privacy-utility tradeoff at practical priv
 │   ├── mp_workers.py             # Multiprocessing worker functions
 │   ├── GWAS_Validation_Pipeline.py
 │   ├── benchmark_time_complexity.py
-│   ├── generate_provgen_figures.py
+│   ├── generate_STRE_figures.py
 │   ├── generate_regenov_figures.py
 │   └── ...
 │
@@ -50,7 +50,7 @@ PROVGEN achieves significantly better privacy-utility tradeoff at practical priv
 │   │   ├── hair/                 # Hair color SNPs
 │   │   └── eye/                  # Eye color SNPs
 │   ├── ldp/                      # LDP-perturbed data
-│   └── proposed/                 # PROVGEN-perturbed data
+│   └── proposed/                 # STRE-perturbed data
 │
 ├── outputs/
 │   └── results/                  # Experiment results
@@ -60,7 +60,7 @@ PROVGEN achieves significantly better privacy-utility tradeoff at practical priv
 │       └── statistics_summary.csv
 │
 ├── figures/                      # Main generated figures (PNG & PDF)
-├── figures_provgen/              # PROVGEN-specific figures
+├── figures_provgen/              # STRE-specific figures
 ├── figures_regenov/              # REGenOV-specific figures
 ├── figures_timing/               # Timing benchmark figures
 │
@@ -103,7 +103,7 @@ pip install -r requirements.txt
 python generate_data.py
 ```
 
-This generates 10 copies of each dataset at 9 epsilon values for both LDP and PROVGEN methods (540 total files).
+This generates 10 copies of each dataset at 9 epsilon values for both LDP and STRE methods (540 total files).
 
 ### Step 2: Run Experiments
 
@@ -149,17 +149,6 @@ epsilon_total = epsilon_e * num_SNPs
 
 Lower epsilon provides stronger privacy but reduces utility.
 
-## Citation
-
-If you use this code in your research, please cite:
-
-```bibtex
-@article{provgen2024,
-  title={PROVGEN: Privacy-Preserving Genomic Data Sharing with Optimal Transport},
-  author={...},
-  journal={...},
-  year={2024}
-}
 ```
 
 ## License
