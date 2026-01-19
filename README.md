@@ -52,17 +52,17 @@ pip install -r requirements.txt
 .
 ├── generate_data.py              # Generate perturbed datasets (LDP & STRE)
 ├── run_experiments.py            # Run utility, GWAS, and MIA experiments
-├── analyze_results.py            # Analyze results and generate figures
+├── analyze_results.py            # Analyze results and generate figures/tables
 ├── setup.py                      # Package setup
 ├── setup_environment.py          # Environment setup script
 ├── requirements.txt
 │
-├── src/                          # Source modules
-│   ├── provgen/                  # PROVGEN XOR mechanism
-│   ├── regenov/                  # Reverse engineering validation
-│   └── validation/               # GWAS validation pipeline
+├── src/                          # Core implementation
+│   ├── provgen/                  # XOR-based DP sharing mechanism (OT-calibrated)
+│   ├── regenov/                  # Reverse-engineering validation components
+│   └── validation/               # End-to-end GWAS verification pipeline
 │
-├── scripts/                      # Utility scripts
+├── scripts/                      # Supporting utilities and benchmarks
 │   ├── mp_workers.py             # Multiprocessing worker functions
 │   ├── GWAS_Validation_Pipeline.py
 │   ├── benchmark_time_complexity.py
@@ -70,40 +70,39 @@ pip install -r requirements.txt
 │   ├── generate_regenov_figures.py
 │   └── ...
 │
-├── data/
-│   ├── cleansed/                 # Original cleansed genomic data
+├── data/                         # Data (recommended: do not push raw data to public Git)
+│   ├── cleansed/                 # Cleansed baseline genomic datasets
 │   │   ├── lactose/              # Lactose intolerance SNPs
 │   │   ├── hair/                 # Hair color SNPs
 │   │   └── eye/                  # Eye color SNPs
-│   ├── ldp/                      # LDP-perturbed data
-│   └── proposed/                 # STRE-perturbed data
+│   ├── ldp/                      # LDP-perturbed datasets (generated)
+│   └── proposed/                 # STRE-perturbed datasets (generated)
 │
 ├── outputs/
-│   └── results/                  # Experiment results
+│   └── results/                  # Experiment outputs (CSV summaries)
 │       ├── gwas_df_full.csv
 │       ├── mia_experiments_results_full.csv
 │       ├── utility_df_full.csv
 │       └── statistics_summary.csv
 │
-├── figures/                      # Main generated figures (PNG & PDF)
+├── figures/                      # Main generated figures (PNG/PDF)
 ├── figures_provgen/              # STRE-specific figures
 ├── figures_regenov/              # REGenOV-specific figures
 ├── figures_timing/               # Timing benchmark figures
 │
-├── tables/                       # Generated tables (CSV & markdown)
+├── tables/                       # Generated tables (CSV/Markdown)
 │
-├── notebooks/                    # Jupyter notebooks
+├── notebooks/                    # Jupyter notebooks for analysis/inspection
 │   ├── Data Sharing Approach.ipynb
 │   ├── Reverse Engineering Approach.ipynb
 │   └── Cut-Off Estimation.ipynb
 │
 ├── docs/
-│   └── papers/                   # Research papers (PDF)
+│   └── papers/                   # Related papers (PDF)
 │
 ├── tests/                        # Unit tests
 │
-└── analysis_report.md            # Summary of findings
-```
+└── analysis_report.md            # Summary of findings and conclusions
 
 ## Requirements
 
