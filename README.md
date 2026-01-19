@@ -12,7 +12,7 @@ PROVGEN addresses the challenge of sharing genomic data while protecting individ
 
 ## Key Findings
 
-| Metric | LDP | PROVGEN (Ours) |
+| Metric | LDP | STRE (Ours) |
 |--------|-----|----------------|
 | Utility (low epsilon) | ~0.47 error | ~0.21 error |
 | GWAS Retention (epsilon=0.1) | 8% | 42% |
