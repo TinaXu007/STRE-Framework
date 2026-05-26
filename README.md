@@ -1,168 +1,294 @@
-# STRE: Share–Triage–Reverse-Engineer for Privacy-Preserving GWAS Result Verification
+# STRE: Share-Triage-Reverse-Engineer for Privacy-Preserving GWAS Verification
 
-This repository provides the reference implementation and experimental evaluation of **STRE**, a framework for **privacy-preserving GWAS result verification** that combines (i) a differentially private sharing mechanism based on **XOR perturbation with Optimal Transport calibration** and (ii) downstream verification logic for assessing the trustworthiness of reported GWAS outcomes.
+This repository contains the reference implementation and paper-revision experiments
+for **STRE**, a framework for privacy-preserving GWAS result verification.
+STRE combines:
 
-## What STRE Enables
+- **Stage 1: PROVGEN**, a differentially private genotype-sharing mechanism based
+  on XOR perturbation with Optimal Transport calibration.
+- **Stage 2: Triage**, an epsilon-aware validation layer that separates trusted,
+  suspicious, and Grey-set SNPs.
+- **Stage 3: REGenOV / proxy reverse engineering**, a selective validation step
+  applied to Grey-set SNPs.
 
-STRE is designed for settings where researchers want to **enable independent verification** of GWAS findings while **reducing privacy risk** for participants. Concretely, STRE supports evaluating whether published associations are consistent with a privacy-preserving release, without requiring disclosure of raw individual-level genotypes.
+The goal is to verify whether reported GWAS findings are statistically consistent
+with privacy-preserving cohort evidence, without releasing raw individual-level
+genotypes.
 
-## Evaluation Summary
+## Paper-Revision Scope
 
-We benchmark STRE against a **Local Differential Privacy (LDP)** baseline and report results across three evaluation dimensions:
+This branch adds two real-data experiment tracks for the STRE revision:
 
-1. **Data Utility**  
-   How well the perturbed release preserves allele-frequency statistics and downstream signal.
+1. **1000 Genomes Phase 3 real-genotype benchmark**
+   - Uses real individual-level genotype structure from 1000 Genomes Phase 3 chr22.
+   - Constructs controlled binary-trait benchmarks using simulated phenotypes.
+   - Runs full STRE end to end: PROVGEN -> triage -> proxy RE.
+   - Includes ablation, epsilon sensitivity, runtime scaling, corruption analysis,
+     and QC-tool export/comparison files.
 
-2. **GWAS Reproducibility**  
-   The ability to reproduce GWAS outcomes (e.g., significant SNPs) from the privacy-preserving release.
+2. **Real GWAS summary-statistic pipeline**
+   - Supports GWAS Catalog / OpenGWAS / Neale Lab style gzipped TSV/CSV files.
+   - Harmonizes summary statistics, injects controlled corruptions, runs scalable
+     STRE-style validation, exports QC-tool-compatible files, and generates plots.
 
-3. **Privacy Protection**  
-   Resistance to **membership inference attacks (MIA)** under comparable privacy budgets.
+Important framing: the 1000 Genomes experiment is **not a disease-GWAS claim**.
+1000 Genomes does not provide disease phenotypes. The simulated phenotype is used
+only to create a controlled case/control association setting. The experiment
+evaluates STRE's validation behavior on real genotype structure, not clinical
+disease discovery.
 
-### Example Results (Illustrative)
+## Key 1000 Genomes Result
 
-| Metric | LDP | STRE (Ours) |
-|---|---:|---:|
-| Utility error (low ε) | ~0.47 | ~0.21 |
-| SNP retention (ε = 0.1) | 8% | 42% |
-| MIA attack success (ε = 0.1) | 81% | 4% |
+Medium benchmark:
 
-Overall, STRE demonstrates a stronger privacy–utility tradeoff at practical privacy levels (e.g., **ε ≤ 1**) compared to the LDP baseline.
+- Dataset: 1000 Genomes Phase 3, GRCh37, chr22.
+- Individuals after QC: 2,504.
+- SNPs after QC: 50,000.
+- Phenotype: simulated binary phenotype on real genotypes.
+- Cases / controls: 1,268 / 1,236.
+- Reported SNP set R: 2,344 SNPs.
+- Stage 3 mode: proxy RE.
 
-## Repository Structure
+Main result:
 
-- `src/` — Core implementation of the STRE mechanism and supporting utilities  
-- `experiments/` — Scripts for running utility, GWAS reproducibility, and MIA evaluations  
-- `results/` — Generated outputs (figures/tables) (may be gitignored depending on size)  
-- `data/` — Optional datasets or download instructions (recommended to keep raw data out of Git)
+| Metric | Result |
+|---|---:|
+| Clean FPR | 0.000 |
+| Clean false flags | 0 |
+| Corrupted-run precision | 1.000 |
+| Overall corrupted-run recall | 0.874 |
+| SNP retention | 0.996 |
+| SNP retention for epsilon <= 1 | 0.995 |
+| Allele flip recall | 1.000 |
+| Uniform chi-square shift recall | 1.000 |
+| MAF/stat mismatch recall | 0.929 |
+| Statistic perturbation recall | 0.825 |
+| Row swap recall | 0.617 |
 
-## Getting Started
+Interpretation: STRE behaves as a conservative verifier on real genotype
+structure. It produces zero clean false flags in this benchmark and detects most
+errors that create statistic drift or MAF/statistic inconsistency. Row swaps are
+harder when swapped SNPs remain statistically plausible.
 
-### Requirements
-- Python 3.9+ (recommended)
-- A standard scientific Python stack (NumPy, SciPy, pandas, scikit-learn, etc.)
-
-Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-## Repository Structure
+## Repository Layout
 
 ```text
 .
-├── generate_data.py              # Generate perturbed datasets (LDP & STRE)
-├── run_experiments.py            # Run utility, GWAS, and MIA experiments
-├── analyze_results.py            # Analyze results and generate figures/tables
-├── setup.py                      # Package setup
-├── setup_environment.py          # Environment setup script
-├── requirements.txt
-│
-├── src/                          # Core implementation
-│   ├── provgen/                  # XOR-based DP sharing mechanism (OT-calibrated)
+├── src/
+│   ├── provgen/                  # Original PROVGEN/STRE sharing components
 │   ├── regenov/                  # Reverse-engineering validation components
-│   └── validation/               # End-to-end GWAS verification pipeline
+│   ├── validation/               # Original validation pipeline
+│   ├── real_genotype/            # 1000 Genomes VCF -> genotype matrix + STRE benchmark
+│   └── real_gwas/                # Real summary-stat ingestion/harmonization/QC exports
 │
-├── scripts/                      # Supporting utilities and benchmarks
-│   ├── mp_workers.py             # Multiprocessing worker functions
-│   ├── GWAS_Validation_Pipeline.py
-│   ├── benchmark_time_complexity.py
-│   ├── generate_STRE_figures.py
-│   ├── generate_regenov_figures.py
-│   └── ...
-│
-├── data/                         # Data (recommended: do not push raw data to public Git)
-│   ├── cleansed/                 # Cleansed baseline genomic datasets
-│   │   ├── lactose/              # Lactose intolerance SNPs
-│   │   ├── hair/                 # Hair color SNPs
-│   │   └── eye/                  # Eye color SNPs
-│   ├── ldp/                      # LDP-perturbed datasets (generated)
-│   └── proposed/                 # STRE-perturbed datasets (generated)
-│
-├── outputs/
-│   └── results/                  # Experiment outputs (CSV summaries)
-│       ├── gwas_df_full.csv
-│       ├── mia_experiments_results_full.csv
-│       ├── utility_df_full.csv
-│       └── statistics_summary.csv
-│
-├── figures/                      # Main generated figures (PNG/PDF)
-├── figures_provgen/              # STRE-specific figures
-├── figures_regenov/              # REGenOV-specific figures
-├── figures_timing/               # Timing benchmark figures
-│
-├── tables/                       # Generated tables (CSV/Markdown)
-│
-├── notebooks/                    # Jupyter notebooks for analysis/inspection
-│   ├── Data Sharing Approach.ipynb
-│   ├── Reverse Engineering Approach.ipynb
-│   └── Cut-Off Estimation.ipynb
+├── scripts/
+│   ├── 1000g/                    # 1000 Genomes benchmark, ablation, scaling, QC comparison
+│   ├── r_qc/                     # External QC-tool wrappers
+│   └── run_real_gwas_experiments.py
 │
 ├── docs/
-│   └── papers/                   # Related papers (PDF)
+│   ├── real_gwas_experiments.md  # Real summary-stat pipeline commands
+│   └── papers/                   # Related manuscript/background PDFs
 │
-├── tests/                        # Unit tests
+├── outputs/
+│   ├── 1000g_stre/               # Pilot/smoke 1000G results
+│   └── 1000g_stre_medium/        # Main paper-revision results, metrics, figures, QC exports
 │
-└── analysis_report.md            # Summary of findings and conclusions
+├── tests/
+│   └── test_real_gwas_pipeline.py
+│
+├── generate_data.py              # Original perturbed dataset generation
+├── run_experiments.py            # Original utility/GWAS/MIA experiments
+└── analyze_results.py            # Original result analysis and plotting
 ```
 
-## Requirements
+Large local artifacts are intentionally not committed:
 
-- Python 3.8+
-- NumPy
-- Pandas
-- SciPy
-- Matplotlib
-- scikit-learn
-- XGBoost
-- tqdm
+- `data/1000g/` raw VCFs and processed genotype matrices.
+- `outputs/**/summaries/` bulk per-run summary-statistic files.
+- `outputs/**/scaling_summaries/` generated scaling intermediates.
+- `outputs/**/r_libs/` local R package installs.
 
-Install dependencies:
+These files are regenerated by the commands below.
+
+## Installation
+
+Python 3.8+ is recommended.
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## Reproducing Results
+For external summary-statistic QC tools, install the tools separately:
 
-### Step 1: Generate Perturbed Datasets
+- MungeSumstats from Bioconductor.
+- CheckSumStats from its supported R/GitHub distribution.
+- DENTIST as a command-line binary with a matching PLINK LD reference.
+
+The STRE experiments do not require these QC tools unless you want to execute
+the optional QC comparison. The repository includes QC-compatible exports even
+when the external tools are not installed.
+
+## Reproduce Original STRE Experiments
+
+Generate perturbed datasets:
 
 ```bash
 python generate_data.py
 ```
 
-This generates 10 copies of each dataset at 9 epsilon values for both LDP and STRE methods (540 total files).
-
-### Step 2: Run Experiments
+Run original utility, GWAS reproducibility, and MIA experiments:
 
 ```bash
 python run_experiments.py
 ```
 
-This runs:
-- Utility experiments (allele frequency error)
-- GWAS validation (chi-square and odds ratio tests)
-- MIA attacks (hamming distance, decision tree, random forest, XGBoost, SVM)
-
-### Step 3: Analyze Results and Generate Figures
+Analyze and plot results:
 
 ```bash
 python analyze_results.py
 ```
 
-This generates:
-- `figures/fig1_utility_tradeoff.png` - Privacy-utility tradeoff
-- `figures/fig2_gwas.png` - GWAS reproducibility
-- `figures/fig3_mia.png` - MIA attack resistance
-- `figures/fig4_utility_breakdown.png` - Utility metrics detail
-- `figures/fig_gwas_*.png` - GWAS validation (4 paper-format figures: chi2/odds × flipping/noise)
-- `figures/fig6_mia_paper_format.png` - MIA resistance (paper format)
-- `statistics_summary.csv` - Statistical significance tests
-- `analysis_report.md` - Summary report
+## Reproduce 1000 Genomes Benchmark
 
-### Real GWAS Summary-Statistic Experiments
+Prepare 1000 Genomes Phase 3 chr22. This downloads the public VCF and sample
+panel, filters biallelic SNPs, encodes genotypes as 0/1/2 minor-allele counts,
+and writes the processed matrix under `data/1000g/processed/`.
 
-The revision experiments for public GWAS summary statistics are documented in
-`docs/real_gwas_experiments.md`. The main entry point is:
+```bash
+python scripts/1000g/prepare_1000g_chr22.py \
+  --download \
+  --max-individuals 0 \
+  --max-snps 50000 \
+  --seed 42
+```
+
+Run the main medium-scale STRE experiment:
+
+```bash
+python scripts/1000g/run_1000g_stre.py \
+  --genotype-matrix data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.genotypes.npy \
+  --variants data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.variants.tsv \
+  --samples data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.samples.tsv \
+  --out outputs/1000g_stre_medium \
+  --phenotype-mode simulated \
+  --epsilons 0.01,0.05,0.1,0.5,1.0,5.0,10.0 \
+  --T 100,500 \
+  --seeds 11,22,33 \
+  --corruptions clean,uniform_chi_square_shift,allele_flip,stat_perturbation,maf_stat_mismatch,row_swap \
+  --top-k 500 \
+  --min-reported 50 \
+  --chi-square-shift-factor 1.30 \
+  --re-mode proxy \
+  --run-mia
+```
+
+Run ablation and scalability analyses:
+
+```bash
+python scripts/1000g/run_1000g_ablation.py \
+  --output outputs/1000g_stre_medium \
+  --epsilons 0.01,0.05,0.1,0.5,1.0,5.0,10.0 \
+  --seeds 11,22,33 \
+  --corruptions clean,uniform_chi_square_shift,allele_flip,stat_perturbation,maf_stat_mismatch,row_swap \
+  --fixed-thresholds 0.10,0.20,0.30 \
+  --T 100 \
+  --chi-square-shift-factor 1.30 \
+  --re-mode proxy
+
+python scripts/1000g/run_1000g_scaling.py \
+  --output outputs/1000g_stre_medium \
+  --snp-counts 5000,10000,20000,50000 \
+  --epsilons 0.1,1.0,5.0 \
+  --seeds 11,22,33 \
+  --corruptions clean,uniform_chi_square_shift,allele_flip,stat_perturbation,maf_stat_mismatch,row_swap \
+  --T 100 \
+  --chi-square-shift-factor 1.30 \
+  --re-mode proxy
+```
+
+Generate paper-ready tables and figures:
+
+```bash
+python scripts/1000g/make_1000g_paper_revision_outputs.py \
+  --output outputs/1000g_stre_medium
+```
+
+Main outputs:
+
+- `outputs/1000g_stre_medium/README_paper_revision.md`
+- `outputs/1000g_stre_medium/metrics/1000g_stre_metrics.csv`
+- `outputs/1000g_stre_medium/metrics/ablation_results.csv`
+- `outputs/1000g_stre_medium/metrics/epsilon_breakdown.csv`
+- `outputs/1000g_stre_medium/metrics/runtime_scaling.csv`
+- `outputs/1000g_stre_medium/metrics/error_type_breakdown.csv`
+- `outputs/1000g_stre_medium/figures/`
+
+## Summary-Statistic QC Comparison
+
+The repository prepares compatible exports for MungeSumstats, CheckSumStats,
+and DENTIST under:
+
+```text
+outputs/1000g_stre_medium/qc_comparison/
+```
+
+Run the export and aggregation pipeline:
+
+```bash
+python scripts/1000g/export_qc_sumstats.py \
+  --medium-output outputs/1000g_stre_medium \
+  --qc-output outputs/1000g_stre_medium/qc_comparison
+
+Rscript scripts/1000g/install_qc_tools.R outputs/1000g_stre_medium/qc_comparison
+Rscript scripts/1000g/run_qc_tools.R outputs/1000g_stre_medium/qc_comparison
+
+python scripts/1000g/aggregate_qc_results.py \
+  --medium-output outputs/1000g_stre_medium \
+  --qc-output outputs/1000g_stre_medium/qc_comparison
+
+python scripts/1000g/plot_qc_comparison.py \
+  --qc-output outputs/1000g_stre_medium/qc_comparison
+```
+
+Status of the completed local run:
+
+| Tool | Status |
+|---|---|
+| STRE | Completed |
+| MungeSumstats | Export prepared; package was not loadable in this environment |
+| CheckSumStats | Export prepared; package was not loadable in this environment |
+| DENTIST | Export prepared; command-line binary and PLINK LD reference unavailable |
+
+No third-party QC detection rates are claimed unless the tool actually completes.
+The intended paper claim is complementarity, not replacement:
+
+> STRE is complementary to summary-statistic QC tools. STRE detects errors that
+> create disagreement with DP-reproduced cohort evidence or MAF/statistic
+> inconsistency, while summary-statistic QC tools detect formatting, allele,
+> frequency, and LD-based inconsistencies.
+
+## Real GWAS Summary-Statistic Pipeline
+
+The summary-statistic pipeline accepts GWAS Catalog, OpenGWAS, and Neale Lab
+style files, including gzipped TSV/CSV inputs. It standardizes columns,
+harmonizes alleles/frequencies, injects controlled corruptions, evaluates
+selective proxy RE vs all-SNP proxy RE, and exports QC-tool-compatible files.
+
+Smoke test:
+
+```bash
+python scripts/run_real_gwas_experiments.py \
+  --sumstats /path/to/real_sumstats.tsv.gz \
+  --reference-af /path/to/reference_af.tsv.gz \
+  --out outputs/real_gwas_smoke \
+  --max-rows 20000 \
+  --subset-sizes 1000,10000,full \
+  --regenov-mode proxy \
+  --export-qc
+```
+
+Full run:
 
 ```bash
 python scripts/run_real_gwas_experiments.py \
@@ -171,29 +297,38 @@ python scripts/run_real_gwas_experiments.py \
   --out outputs/real_gwas \
   --subset-sizes 1000,10000,50000,100000,full \
   --grey-rates 0.01,0.05,0.10,0.25,0.50 \
+  --corruptions none,uniform_chi_square_inflation,random_snp_row_swap,maf_statistic_mismatch,allele_strand_flip,p_value_truncation \
+  --corruption-fraction 0.05 \
   --regenov-mode proxy \
   --export-qc
 ```
 
-This writes metrics CSVs, QC-tool exports, and publication-ready plots under
-`outputs/real_gwas/`.
+More detail is in `docs/real_gwas_experiments.md`.
 
-## Datasets
+## Manuscript Wording
 
-| Dataset | Description | SNPs |
-|---------|-------------|------|
-| Lactose | Lactose intolerance variants | 9,091 |
-| Hair | Hair color variants | 9,389 |
-| Eye | Eye color variants | 28,396 |
+Use this framing for the 1000 Genomes benchmark:
+
+> We evaluate full STRE on real individual-level genotype matrices from 1000
+> Genomes Phase 3 using controlled binary-trait benchmarks. The experiment
+> evaluates STRE's validation behavior on real genotype structure, not disease
+> discovery.
+
+Do not describe the 1000 Genomes experiment as a clinical disease GWAS.
 
 ## Privacy Parameters
 
-The effective epsilon (epsilon_e) ranges from 0.01 to 100, calculated as:
-```
-epsilon_total = epsilon_e * num_SNPs
+The original data-sharing experiments report privacy behavior across epsilon
+values. Lower epsilon corresponds to stronger privacy and lower utility. The
+1000 Genomes benchmark reports epsilon sensitivity for:
+
+```text
+0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0
 ```
 
-Lower epsilon provides stronger privacy but reduces utility.
+Values `epsilon <= 1` are the strong-privacy regime. Larger values are included
+as utility-reference settings and should not be framed as recommended deployment
+settings.
 
 ## License
 
