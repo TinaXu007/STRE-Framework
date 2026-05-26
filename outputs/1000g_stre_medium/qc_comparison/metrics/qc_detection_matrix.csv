@@ -1,0 +1,5 @@
+method,clean_fpr,uniform_chi_square_shift_recall,allele_flip_recall,maf_stat_mismatch_recall,row_swap_recall,statistic_perturbation_recall,mean_runtime_seconds,tool_status_summary
+STRE,0.0,1.0,1.0,0.9316239316239316,0.5897435897435898,0.8461538461538461,0.7124709788477048,completed
+MungeSumstats,,,,,,,,export_only_missing_package
+CheckSumStats,,,,,,,,export_only_missing_package
+DENTIST,,,,,,,,export_only_missing_binary

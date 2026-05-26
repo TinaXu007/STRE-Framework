@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#222}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#444}.tick{font-size:12px}.lab{font-size:12px}.note{font-size:11px;fill:#444}.legend{font-size:12px}</style>
+<text class="title" x="450.0" y="28" text-anchor="middle">STRE Detection on 1000 Genomes chr22 Real-Genotype Pilot</text>
+<text class="sub" x="450.0" y="52" text-anchor="middle">Simulated binary phenotype on real genotypes; 500 individuals, 5,000 SNPs, 3 seeds</text>
+<line x1="85" y1="455.0" x2="855" y2="455.0" stroke="#D8D8D8" stroke-width="1"/>
+<text class="tick" x="76" y="459.0" text-anchor="end">0.00</text>
+<line x1="85" y1="360.8" x2="855" y2="360.8" stroke="#D8D8D8" stroke-width="1"/>
+<text class="tick" x="76" y="364.8" text-anchor="end">0.25</text>
+<line x1="85" y1="266.5" x2="855" y2="266.5" stroke="#D8D8D8" stroke-width="1"/>
+<text class="tick" x="76" y="270.5" text-anchor="end">0.50</text>
+<line x1="85" y1="172.2" x2="855" y2="172.2" stroke="#D8D8D8" stroke-width="1"/>
+<text class="tick" x="76" y="176.2" text-anchor="end">0.75</text>
+<line x1="85" y1="78.0" x2="855" y2="78.0" stroke="#D8D8D8" stroke-width="1"/>
+<text class="tick" x="76" y="82.0" text-anchor="end">1.00</text>
+<line x1="85" y1="78" x2="85" y2="455" stroke="#333" stroke-width="1.5"/>
+<line x1="85" y1="455" x2="855" y2="455" stroke="#333" stroke-width="1.5"/>
+<text class="lab" x="22" y="266.5" transform="rotate(-90 22,266.5)" text-anchor="middle">Precision / Recall</text>
+<rect x="123.7" y="82.5" width="35.4" height="372.5" rx="3" fill="#59A14F"/>
+<text class="lab" x="141.5" y="75.5" text-anchor="middle">0.99</text>
+<rect x="164.8" y="78.0" width="35.4" height="377.0" rx="3" fill="#4C78A8"/>
+<text class="lab" x="182.5" y="71.0" text-anchor="middle">1.00</text>
+<text class="lab" x="162.0" y="479.0" text-anchor="middle">Chi-square</text>
+<text class="lab" x="162.0" y="494.0" text-anchor="middle">shift</text>
+<rect x="277.7" y="82.5" width="35.4" height="372.5" rx="3" fill="#59A14F"/>
+<text class="lab" x="295.5" y="75.5" text-anchor="middle">0.99</text>
+<rect x="318.8" y="78.0" width="35.4" height="377.0" rx="3" fill="#4C78A8"/>
+<text class="lab" x="336.5" y="71.0" text-anchor="middle">1.00</text>
+<text class="lab" x="316.0" y="479.0" text-anchor="middle">Allele</text>
+<text class="lab" x="316.0" y="494.0" text-anchor="middle">flip</text>
+<rect x="431.7" y="83.6" width="35.4" height="371.4" rx="3" fill="#59A14F"/>
+<text class="lab" x="449.5" y="76.6" text-anchor="middle">0.99</text>
+<rect x="472.8" y="140.8" width="35.4" height="314.2" rx="3" fill="#4C78A8"/>
+<text class="lab" x="490.5" y="133.8" text-anchor="middle">0.83</text>
+<text class="lab" x="470.0" y="479.0" text-anchor="middle">Statistic</text>
+<text class="lab" x="470.0" y="494.0" text-anchor="middle">perturb.</text>
+<rect x="585.7" y="83.3" width="35.4" height="371.7" rx="3" fill="#59A14F"/>
+<text class="lab" x="603.5" y="76.3" text-anchor="middle">0.99</text>
+<rect x="626.8" y="147.1" width="35.4" height="307.9" rx="3" fill="#4C78A8"/>
+<text class="lab" x="644.5" y="140.1" text-anchor="middle">0.82</text>
+<text class="lab" x="624.0" y="479.0" text-anchor="middle">MAF/stat</text>
+<text class="lab" x="624.0" y="494.0" text-anchor="middle">mismatch</text>
+<rect x="739.7" y="98.9" width="35.4" height="356.1" rx="3" fill="#59A14F"/>
+<text class="lab" x="757.5" y="91.9" text-anchor="middle">0.94</text>
+<rect x="780.8" y="352.9" width="35.4" height="102.1" rx="3" fill="#4C78A8"/>
+<text class="lab" x="798.5" y="345.9" text-anchor="middle">0.27</text>
+<text class="lab" x="778.0" y="479.0" text-anchor="middle">SNP row</text>
+<text class="lab" x="778.0" y="494.0" text-anchor="middle">swap</text>
+<rect x="315.0" y="516" width="20" height="16" rx="2" fill="#59A14F"/><text class="legend" x="342.0" y="529">Precision</text>
+<rect x="462.0" y="516" width="20" height="16" rx="2" fill="#4C78A8"/><text class="legend" x="489.0" y="529">Recall</text>
+<text class="note" x="450.0" y="550" text-anchor="middle">Clean false-positive rate = 0.001. Row swaps are hardest when swapped top-k SNPs have similar association profiles.</text>
+</svg>

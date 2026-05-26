@@ -1,0 +1,5 @@
+"tool","install_attempted","install_status","install_command","notes"
+"BiocManager",TRUE,"installed","install.packages('BiocManager', repos='https://cloud.r-project.org', lib='outputs/1000g_stre_medium/qc_comparison/r_libs')",""
+"MungeSumstats",TRUE,"failed","BiocManager::install('MungeSumstats', ask=FALSE, update=FALSE)","Bioconductor install failed; see log."
+"CheckSumStats",TRUE,"failed","install.packages('CheckSumStats', repos='https://cloud.r-project.org', lib='outputs/1000g_stre_medium/qc_comparison/r_libs')","See install_qc_tools.log."
+"DENTIST",FALSE,"missing_binary","Sys.which('DENTIST')","DENTIST is a command-line tool; the binary was not available on PATH. Earlier CRAN install attempt is retained in the log but is not used by the execution wrapper."

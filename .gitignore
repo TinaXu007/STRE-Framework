@@ -26,6 +26,12 @@ nul
 *.tmp
 *.log
 
+# Large real-genotype experiment artifacts
+data/1000g/
+outputs/**/r_libs/
+outputs/**/summaries/
+outputs/**/scaling_summaries/
+
 # Environment
 .env
 .venv/

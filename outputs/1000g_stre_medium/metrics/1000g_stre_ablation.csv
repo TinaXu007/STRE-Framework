@@ -1,0 +1,5 @@
+method,precision,recall,fpr,fnr,grey_set_percentage,re_invocation_count,runtime_seconds,snp_retention_rate,note,expected_corrupted_snps_per_run,reported_snps
+PROVGEN-only,,0.0,0.0,1.0,,0.0,0.7657780297366636,0.9963026166097837,No STRE detector is applied after DP sanitization.,234.0,2344
+Stage-2 direct checks,1.0,0.8740740740740741,0.0,0.1259259259259259,0.5144888672192427,0.0,0.005907948006920114,0.9963026166097838,Uses only direct summary-stat consistency checks; Grey SNPs are not sent to RE.,234.0,2344
+Proxy-RE-all,1.0,0.8741147741147741,0.0,0.12588522588522585,0.5144888672192427,1205.9619047619049,0.006463383159245311,0.9963026166097838,Sends every Grey SNP to proxy RE.,234.0,2344
+Full STRE,1.0,0.8741147741147741,0.0,0.12588522588522585,0.5144888672192427,257.26190476190476,0.7720478848432235,0.9963026166097838,Stage 1 plus Stage 2 triage plus capped proxy RE over top-risk Grey SNPs.,234.0,2344

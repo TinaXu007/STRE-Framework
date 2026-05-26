@@ -1,0 +1,68 @@
+{
+  "dataset_source": "1000 Genomes Phase 3 GRCh37",
+  "chromosomes": "chr22",
+  "individuals_before_qc": 2504,
+  "individuals_after_qc": 2504,
+  "snps_after_qc": 50000,
+  "phenotype_construction": "simulated binary phenotype on real genotypes",
+  "n_case": 1268,
+  "n_control": 1236,
+  "reported_snp_set_R": 2344,
+  "epsilon_values": [
+    0.01,
+    0.05,
+    0.1,
+    0.5,
+    1.0,
+    5.0,
+    10.0
+  ],
+  "T_values": [
+    100,
+    500
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "corruption_settings": [
+    "allele_flip",
+    "clean",
+    "maf_stat_mismatch",
+    "row_swap",
+    "stat_perturbation",
+    "uniform_chi_square_shift"
+  ],
+  "stage3_mode": "proxy",
+  "stage1_provgen_ran": true,
+  "source_vcf": "data/1000g/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+  "source_panel": "data/1000g/raw/integrated_call_samples_v3.20130502.ALL.panel",
+  "run_config": {
+    "genotype_matrix": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.genotypes.npy",
+    "variants_tsv": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.variants.tsv",
+    "samples_tsv": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.samples.tsv",
+    "output_dir": "outputs/1000g_stre_medium",
+    "phenotype_mode": "simulated",
+    "case_superpop": "EUR",
+    "control_superpop": "AFR",
+    "n_causal": "20",
+    "causal_beta": "0.8",
+    "target_prevalence": "0.5",
+    "alpha": "5e-08",
+    "top_k": "500",
+    "min_reported": "50",
+    "epsilons": "[0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]",
+    "t_values": "[100, 500]",
+    "seeds": "[11, 22, 33]",
+    "corruptions": "['clean', 'uniform_chi_square_shift', 'allele_flip', 'stat_perturbation', 'maf_stat_mismatch', 'row_swap']",
+    "corruption_fraction": "0.1",
+    "chi_square_shift_factor": "1.3",
+    "re_mode": "proxy",
+    "maf_threshold": "0.15",
+    "summary_consistency_tol": "0.2",
+    "dp_alpha": "0.05",
+    "run_mia": "True"
+  },
+  "causal_snp_count": 20
+}

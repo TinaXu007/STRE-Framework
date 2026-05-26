@@ -1,0 +1,25 @@
+method,condition,condition_label,n_snps_evaluated,n_corrupted_snps,n_flagged_snps,tp,fp,tn,fn,precision,recall,fpr,fnr,runtime_seconds,tool_status,failure_reason,flag_mapping
+STRE,clean,Clean,2344,0,0.0,0.0,0.0,2344.0,0.0,,,0.0,,0.7128770416602492,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+STRE,chisq_shift,Uniform chi-square shift,2344,234,234.0,234.0,0.0,2110.0,0.0,1.0,1.0,0.0,0.0,0.711921373847872,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+STRE,allele_flip,Allele flip,2344,234,234.0,234.0,0.0,2110.0,0.0,1.0,1.0,0.0,0.0,0.7122716666199267,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+STRE,maf_stat_mismatch,MAF/stat mismatch,2344,234,218.0,218.0,0.0,2110.0,16.0,1.0,0.9316239316239316,0.0,0.0683760683760683,0.7118044155649841,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+STRE,row_swap,Row swap,2344,234,138.0,138.0,0.0,2110.0,96.0,1.0,0.5897435897435898,0.0,0.4102564102564102,0.7130713337101042,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+STRE,statistic_perturbation,Statistic perturbation,2344,234,198.0,198.0,0.0,2110.0,36.0,1.0,0.8461538461538461,0.0,0.1538461538461538,0.7128800416830927,completed,,final_flag from STRE Stage 2 direct checks plus Stage 3 proxy RE over Grey SNPs
+MungeSumstats,clean,Clean,2344,0,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+MungeSumstats,chisq_shift,Uniform chi-square shift,2344,234,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+MungeSumstats,allele_flip,Allele flip,2344,234,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+MungeSumstats,maf_stat_mismatch,MAF/stat mismatch,2344,234,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+MungeSumstats,row_swap,Row swap,2344,234,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+MungeSumstats,statistic_perturbation,Statistic perturbation,2344,234,,,,,,,,,,,export_only_missing_package,MungeSumstats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,clean,Clean,2344,0,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,chisq_shift,Uniform chi-square shift,2344,234,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,allele_flip,Allele flip,2344,234,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,maf_stat_mismatch,MAF/stat mismatch,2344,234,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,row_swap,Row swap,2344,234,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+CheckSumStats,statistic_perturbation,Statistic perturbation,2344,234,,,,,,,,,,,export_only_missing_package,CheckSumStats is not installed.,Not computed because the tool did not complete.
+DENTIST,clean,Clean,2344,0,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.
+DENTIST,chisq_shift,Uniform chi-square shift,2344,234,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.
+DENTIST,allele_flip,Allele flip,2344,234,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.
+DENTIST,maf_stat_mismatch,MAF/stat mismatch,2344,234,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.
+DENTIST,row_swap,Row swap,2344,234,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.
+DENTIST,statistic_perturbation,Statistic perturbation,2344,234,,,,,,,,,,,export_only_missing_binary,DENTIST command-line binary is not available on PATH.,Not computed because the tool did not complete.

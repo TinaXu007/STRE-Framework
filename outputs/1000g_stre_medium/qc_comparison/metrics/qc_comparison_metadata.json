@@ -1,0 +1,13 @@
+{
+  "representative_stre_condition": "epsilon=1.0, seed=11, T=100",
+  "conditions": {
+    "clean": "Clean",
+    "chisq_shift": "Uniform chi-square shift",
+    "allele_flip": "Allele flip",
+    "maf_stat_mismatch": "MAF/stat mismatch",
+    "row_swap": "Row swap",
+    "statistic_perturbation": "Statistic perturbation"
+  },
+  "comparison_csv": "outputs/1000g_stre_medium/qc_comparison/metrics/qc_tool_comparison.csv",
+  "detection_matrix_csv": "outputs/1000g_stre_medium/qc_comparison/metrics/qc_detection_matrix.csv"
+}

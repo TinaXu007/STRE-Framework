@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "condition": "clean",
+      "source": "outputs/1000g_stre_medium/summaries/reported_clean_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/clean.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/clean.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/clean.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 0
+    },
+    {
+      "condition": "chisq_shift",
+      "source": "outputs/1000g_stre_medium/summaries/reported_uniform_chi_square_shift_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/chisq_shift.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/chisq_shift.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/chisq_shift.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 234
+    },
+    {
+      "condition": "allele_flip",
+      "source": "outputs/1000g_stre_medium/summaries/reported_allele_flip_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/allele_flip.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/allele_flip.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/allele_flip.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 234
+    },
+    {
+      "condition": "maf_stat_mismatch",
+      "source": "outputs/1000g_stre_medium/summaries/reported_maf_stat_mismatch_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/maf_stat_mismatch.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/maf_stat_mismatch.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/maf_stat_mismatch.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 234
+    },
+    {
+      "condition": "row_swap",
+      "source": "outputs/1000g_stre_medium/summaries/reported_row_swap_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/row_swap.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/row_swap.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/row_swap.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 234
+    },
+    {
+      "condition": "statistic_perturbation",
+      "source": "outputs/1000g_stre_medium/summaries/reported_stat_perturbation_eps1.0_seed11.tsv.gz",
+      "export": "outputs/1000g_stre_medium/qc_comparison/exports/statistic_perturbation.sumstats.tsv.gz",
+      "dentist_cojo_export": "outputs/1000g_stre_medium/qc_comparison/exports/dentist_cojo/statistic_perturbation.dentist_cojo.tsv.gz",
+      "ground_truth": "outputs/1000g_stre_medium/qc_comparison/ground_truth/statistic_perturbation.ground_truth.tsv",
+      "n_snps": 2344,
+      "n_corrupted": 234
+    }
+  ],
+  "reference_af": "outputs/1000g_stre_medium/qc_comparison/exports/reference_af.tsv.gz"
+}

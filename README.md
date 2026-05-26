@@ -45,6 +45,7 @@ Overall, STRE demonstrates a stronger privacy–utility tradeoff at practical pr
 Install dependencies:
 ```bash
 pip install -r requirements.txt
+```
 
 ## Repository Structure
 
@@ -103,6 +104,7 @@ pip install -r requirements.txt
 ├── tests/                        # Unit tests
 │
 └── analysis_report.md            # Summary of findings and conclusions
+```
 
 ## Requirements
 
@@ -157,6 +159,25 @@ This generates:
 - `statistics_summary.csv` - Statistical significance tests
 - `analysis_report.md` - Summary report
 
+### Real GWAS Summary-Statistic Experiments
+
+The revision experiments for public GWAS summary statistics are documented in
+`docs/real_gwas_experiments.md`. The main entry point is:
+
+```bash
+python scripts/run_real_gwas_experiments.py \
+  --sumstats /path/to/real_sumstats.tsv.gz \
+  --reference-af /path/to/reference_af.tsv.gz \
+  --out outputs/real_gwas \
+  --subset-sizes 1000,10000,50000,100000,full \
+  --grey-rates 0.01,0.05,0.10,0.25,0.50 \
+  --regenov-mode proxy \
+  --export-qc
+```
+
+This writes metrics CSVs, QC-tool exports, and publication-ready plots under
+`outputs/real_gwas/`.
+
 ## Datasets
 
 | Dataset | Description | SNPs |
@@ -173,8 +194,6 @@ epsilon_total = epsilon_e * num_SNPs
 ```
 
 Lower epsilon provides stronger privacy but reduces utility.
-
-```
 
 ## License
 

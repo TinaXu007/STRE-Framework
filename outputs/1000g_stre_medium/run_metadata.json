@@ -1,0 +1,31 @@
+{
+  "runtime_seconds": 33.6211665419396,
+  "metrics_path": "outputs/1000g_stre_medium/metrics/1000g_stre_metrics.csv",
+  "phenotype_path": "outputs/1000g_stre_medium/phenotype_metadata.json",
+  "config": {
+    "genotype_matrix": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.genotypes.npy",
+    "variants_tsv": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.variants.tsv",
+    "samples_tsv": "data/1000g/processed/1000g_chr22_2504ind_50000snp_seed42.samples.tsv",
+    "output_dir": "outputs/1000g_stre_medium",
+    "phenotype_mode": "simulated",
+    "case_superpop": "EUR",
+    "control_superpop": "AFR",
+    "n_causal": "20",
+    "causal_beta": "0.8",
+    "target_prevalence": "0.5",
+    "alpha": "5e-08",
+    "top_k": "500",
+    "min_reported": "50",
+    "epsilons": "[0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0]",
+    "t_values": "[100, 500]",
+    "seeds": "[11, 22, 33]",
+    "corruptions": "['clean', 'uniform_chi_square_shift', 'allele_flip', 'stat_perturbation', 'maf_stat_mismatch', 'row_swap']",
+    "corruption_fraction": "0.1",
+    "chi_square_shift_factor": "1.3",
+    "re_mode": "proxy",
+    "maf_threshold": "0.15",
+    "summary_consistency_tol": "0.2",
+    "dp_alpha": "0.05",
+    "run_mia": "True"
+  }
+}

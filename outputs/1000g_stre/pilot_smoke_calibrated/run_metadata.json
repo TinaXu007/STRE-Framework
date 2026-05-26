@@ -1,0 +1,30 @@
+{
+  "runtime_seconds": 0.6561327080707997,
+  "metrics_path": "outputs/1000g_stre/pilot_smoke_calibrated/metrics/1000g_stre_metrics.csv",
+  "phenotype_path": "outputs/1000g_stre/pilot_smoke_calibrated/phenotype_metadata.json",
+  "config": {
+    "genotype_matrix": "data/1000g/processed/1000g_chr22_500ind_5000snp_seed42.genotypes.npy",
+    "variants_tsv": "data/1000g/processed/1000g_chr22_500ind_5000snp_seed42.variants.tsv",
+    "samples_tsv": "data/1000g/processed/1000g_chr22_500ind_5000snp_seed42.samples.tsv",
+    "output_dir": "outputs/1000g_stre/pilot_smoke_calibrated",
+    "phenotype_mode": "simulated",
+    "case_superpop": "EUR",
+    "control_superpop": "AFR",
+    "n_causal": "20",
+    "causal_beta": "0.8",
+    "target_prevalence": "0.5",
+    "alpha": "5e-08",
+    "top_k": "100",
+    "min_reported": "50",
+    "epsilons": "[1.0]",
+    "t_values": "[100]",
+    "seeds": "[11]",
+    "corruptions": "['clean', 'stat_perturbation', 'uniform_chi_square_shift', 'maf_stat_mismatch', 'allele_flip']",
+    "corruption_fraction": "0.1",
+    "re_mode": "proxy",
+    "maf_threshold": "0.15",
+    "summary_consistency_tol": "0.2",
+    "dp_alpha": "0.05",
+    "run_mia": "True"
+  }
+}
